@@ -1,0 +1,147 @@
+.basket {
+  background-color: $color-white;
+  border-radius: 8px;
+  padding: 16px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 18px);
+  box-shadow: 0 10px 60px 0 #4848481A;
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  transition: opacity $transition, transform $transition;
+  z-index: 10;
+  width: 398px;
+  max-height: 304px;
+  display: flex;
+  flex-direction: column; 
+
+  &--active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  &__empty-block {
+    text-align: center;
+    padding: 40px;
+    width: 366px;
+  }
+
+  &__list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto; // Включаем скролл
+
+    /* 1. Для Firefox */
+    scrollbar-width: none;
+
+    /* 2. Для IE и Edge */
+    -ms-overflow-style: none;
+
+    /* 3. Для Chrome, Safari, Opera */
+    &::-webkit-scrollbar {
+      display: none;
+      /* Полностью скрыть */
+      width: 0;
+      height: 0;
+      background: transparent;
+    }
+
+    /* 4. Дополнительно для старых версий */
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+      background: transparent;
+    }
+
+    /* 5. Для Safari на iOS */
+    -webkit-overflow-scrolling: touch;
+
+  }
+
+  &__item {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 60px 1fr 76px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16.8px;
+
+    &:hover {
+      grid-template-columns: 60px 1fr 76px 20px;
+
+      .basket__item-close {
+        display: flex;
+      }
+    }
+
+  }
+
+  &__item-close {
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    display: none;
+    transform: scale(1);
+    transition: transform $transition;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  &__img {
+    align-items: flex-start;
+    background-color: $color-white-smoke;
+    border-radius: 6px;
+    display: flex;
+    height: 60px;
+    justify-content: center;
+    width: 60px;
+    overflow: hidden;
+
+
+    img {
+      height: 60px;
+      object-fit: contain;
+      width: 60px;
+    }
+  }
+
+  &__empty-block {
+    display: block;
+  }
+
+  &__link {
+    display: none;
+  }
+
+  &--has-items {
+    .basket__empty-block {
+      display: none;
+    }
+
+    .basket__link {
+      display: flex;
+    }
+  }
+}
